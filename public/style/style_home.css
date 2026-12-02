@@ -1,0 +1,168 @@
+/* Variables graphiques */
+
+:root {
+    --background_color: #07162C;
+    --secondary_color: #FFF6EA;
+    --accent_color: #B02A3C;
+    --main_font: "Atkinson Hyperlegible", sans-serif;
+}
+
+
+/* Réinitialisation */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Structure générale */
+
+body {
+    background-color: var(--background_color);
+    background-image: url(../img/body_background.webp);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-blend-mode: multiply;
+
+    font-family: var(--main_font);
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+
+/* Header */
+
+header {
+    display: flex;
+    flex-direction: row;
+    background-color: var(--accent_color);
+    justify-content: space-between;
+    padding-inline: 10px;
+}
+
+#logo {
+    width: 100px;
+    height: 100px;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    align-self: flex-end;
+    gap: 20px;
+    margin: 10px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+}
+
+
+/* Bouton de déconnexion */
+
+#mainNav form button {
+    background: none;
+    border: none;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    min-height: 24px;
+    cursor: pointer;
+}
+
+
+/* Interactions et accessibilité */
+
+nav a:hover,
+#mainNav form button:hover {
+    text-decoration: underline;
+}
+
+nav a:focus-visible,
+#mainNav form button:focus-visible,
+#menuButton:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+
+/* Footer */
+
+footer {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--accent_color);
+}
+
+footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    gap: 20px;
+    justify-content: center;
+    align-self: center;
+}
+
+footer a {
+    font-size: 12px;
+}
+
+footer p {
+    font-size: 12px;
+    margin-top: 15px;
+    align-self: center;
+    color: white;
+}
+
+
+/* Menu hamburger */
+
+#menuButton {
+    display: none;
+}
+
+
+/* Responsive */
+
+@media (max-width: 767px) {
+
+    header {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    #menuButton {
+        display: block;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 32px;
+        cursor: pointer;
+    }
+
+    header nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin: 0;
+        padding: 20px 0;
+    }
+
+    header nav.open {
+        display: flex;
+    }
+
+}

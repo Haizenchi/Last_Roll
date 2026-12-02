@@ -13,14 +13,18 @@ class UserRepository
         $this->connect = (new Mysql())->connectBDD();
     }
 
+    // Vérifie si un compte existe avec le pseudo ou l'adresse e-mail fournis.
+    // Retourne true si un compte correspondant existe, false sinon.
     public function exists(string $nickname, string $email): bool
     {
         $sql = 'SELECT id_user FROM `user` WHERE nickname = :nickname OR email = :email LIMIT 1';
         $request = $this->connect->prepare($sql);
+        // Associe le pseudo et l'adresse e-mail aux paramètres nommés de la requête SQL.
         $request->bindValue(':nickname', $nickname);
         $request->bindValue(':email', $email);
+        // Exécution de la requête préparée.
         $request->execute();
-
+        // Vérifie si la requête a trouvé un compte correspondant.
         return $request->fetch(\PDO::FETCH_ASSOC) !== false;
     }
 

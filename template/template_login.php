@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connectez-vous à Last Roll pour retrouver vos parties de jeux de rôle et gérer vos inscriptions.">
     <link rel="stylesheet" href="style/style_login.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,11 +17,14 @@
 
     <header>
 
-        <img id="logo" src="img/logo_lastroll.webp" alt="logo_lastroll">
+        <a href="index.php?page=home">
+            <img id="logo" src="img/logo_lastroll.webp" alt="Last Roll - Accueil">
+        </a>
 
         <button id="menuButton" aria-label="Ouvrir le menu">☰</button>
 
         <nav id="mainNav">
+            <a href="index.php?page=home">Accueil</a>
             <a href="#">Trouver une Table</a>
             <a href="index.php?page=signup">Créer un Compte</a>
             <a href="index.php?page=login">Se Connecter</a>
