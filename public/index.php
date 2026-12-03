@@ -27,9 +27,17 @@ switch ($page) {
         }
         require dirname(__DIR__) . '/template/template_login.php';
         break;
-
+    
+    case 'faq':
+        require dirname(__DIR__) . '/template/template_faq.php';
+        break;
+    
     case 'home':
         require dirname(__DIR__) . '/template/template_home.php';
+        break;
+
+    case 'legal':
+        require dirname(__DIR__) . '/template/template_legal.php';
         break;
 
     case 'register':

@@ -59,7 +59,8 @@
         <nav>
             <a href="#">Trouver une Table</a>
             <a href="#">À Propos</a>
-            <a href="#">Mentions légales</a>
+            <a href="index.php?page=faq">FAQ</a>
+            <a href="index.php?page=legal">Mentions légales</a>
         </nav>
 
         <p>Last Roll© 2026</p>
