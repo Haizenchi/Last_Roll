@@ -27,9 +27,9 @@
             <img id="logo" src="img/logo_lastroll.webp" alt="Last Roll - Accueil">
         </a>
 
-        <button id="menuButton" aria-label="Ouvrir le menu">☰</button>
+        <button id="menuButton" aria-expanded="false" aria-label="Menu principal" aria-controls="mainNav">☰</button>
 
-        <nav id="mainNav">
+        <nav id="mainNav" aria-label="Principale">
 
             <a href="index.php?page=home">Accueil</a>
             <a href="#">Trouver une Table</a>
@@ -232,7 +232,7 @@
 
     <footer>
 
-        <nav>
+        <nav aria-label="Pied de page">
             <a href="#">Trouver une Table</a>
             <a href="#">À Propos</a>
             <a href="index.php?page=faq">FAQ</a>

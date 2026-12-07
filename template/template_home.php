@@ -14,7 +14,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
     <script src="script/script_login.js" defer></script>
-    <script src="script/script_login.js" defer></script>
     <script src="script/script_home.js" defer></script>
 
     <title>Last Roll - Accueil</title>
@@ -28,9 +27,9 @@
             <img id="logo" src="img/logo_lastroll.webp" alt="Last Roll - Accueil">
         </a>
 
-        <button id="menuButton" aria-label="Ouvrir le menu">☰</button>
+        <button id="menuButton" aria-expanded="false" aria-label="Menu principal" aria-controls="mainNav">☰</button>
 
-        <nav id="mainNav">
+        <nav id="mainNav" aria-label="Principale">
 
             <a href="index.php?page=home">Accueil</a>
             <a href="#">Trouver une Table</a>
@@ -85,7 +84,7 @@
                 <article class="carousel_slide">
 
                     <img src="img/univers_dnd.webp"
-                         alt="Des aventuriers contemplant un royaume fantastique"
+                         alt="Un guerrier armé d'une épée et d'un bouclier affrontant un imposant dragon rouge"
                          width="1280" height="720">
 
                     <div class="carousel_description">
@@ -104,7 +103,7 @@
                 <article class="carousel_slide">
 
                     <img src="img/univers_vampire.webp"
-                         alt="Une ville gothique plongée dans la nuit"
+                         alt="Un groupe de vampires aux apparences variées dans une ambiance gothique et sombre"
                          width="1280" height="720"
                          loading="lazy">
 
@@ -124,7 +123,7 @@
                 <article class="carousel_slide">
 
                     <img src="img/univers_aria.webp"
-                         alt="Un royaume mystérieux aux paysages médiévaux"
+                         alt="Une vaste cité médiévale portuaire dominée par un château aux hautes tours"
                          width="1280" height="720"
                          loading="lazy">
 
@@ -306,7 +305,7 @@
 
     <footer>
 
-        <nav>
+        <nav aria-label="Pied de page">
             <a href="#">Trouver une Table</a>
             <a href="#">À Propos</a>
             <a href="index.php?page=faq">FAQ</a>
