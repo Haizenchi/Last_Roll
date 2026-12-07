@@ -40,6 +40,15 @@ switch ($page) {
         require dirname(__DIR__) . '/template/template_legal.php';
         break;
 
+    case 'create-game':
+        if (!isset($_SESSION['id_user'])) 
+        {
+            header('Location: index.php?page=login');
+            exit;
+        }
+        require dirname(__DIR__) . '/template/template_create_game.php';
+        break;
+
     case 'register':
         if (isset($_SESSION['id_user'])) 
         {
