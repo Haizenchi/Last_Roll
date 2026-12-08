@@ -36,6 +36,8 @@
 
             <?php if (isset($_SESSION['id_user'])): ?>
 
+                <a href="index.php?page=create-game">Créer une table</a>
+
                 <form action="index.php?page=logout" method="post">
                     <button type="submit">Se Déconnecter</button>
                 </form>
@@ -169,6 +171,11 @@
 
         <nav aria-label="Pied de page">
             <a href="#">Trouver une Table</a>
+
+            <?php if (isset($_SESSION['id_user'])): ?>
+                <a href="index.php?page=create-game">Créer une table</a>
+            <?php endif; ?>
+
             <a href="#">À Propos</a>
             <a href="index.php?page=faq" aria-current="page">FAQ</a>
             <a href="index.php?page=legal">Mentions légales</a>

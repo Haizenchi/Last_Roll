@@ -6,6 +6,7 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 use App\Controller\RegistrationController;
 use App\Controller\LoginController;
 use App\Controller\LogoutController;
+use App\Controller\GameController;
 
 $page = $_GET['page'] ?? 'signup';
 
@@ -46,7 +47,8 @@ switch ($page) {
             header('Location: index.php?page=login');
             exit;
         }
-        require dirname(__DIR__) . '/template/template_create_game.php';
+        $controller = new GameController();
+        $controller->showCreateForm();
         break;
 
     case 'register':
