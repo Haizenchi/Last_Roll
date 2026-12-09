@@ -71,6 +71,16 @@ switch ($page) {
         $controller->authenticate();
         break;
 
+    case 'store-game':
+        if (!isset($_SESSION['id_user'])) 
+        {
+            header('Location: index.php?page=login');
+            exit;
+        }
+        $controller = new GameController();
+        $controller->store();
+        break;
+
     case 'logout':
         $controller = new LogoutController();
         $controller->logout();

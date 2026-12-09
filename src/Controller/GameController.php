@@ -2,6 +2,7 @@
 namespace App\Controller;
 
 use App\Repository\TagRepository;
+use App\Service\GameService;
 
 class GameController
 {
@@ -18,5 +19,18 @@ class GameController
             header('Location: index.php?page=home');
             exit;
         }
+    }
+
+    public function store(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: index.php?page=create-game');
+            exit;
+        }
+
+        $service = new GameService();
+        $status = $service->store($_POST, $_SESSION['id_user']);
+        
+        echo $status;
     }
 }
