@@ -40,6 +40,10 @@ class GameService
 
         $timezone = new \DateTimeZone('Europe/Paris');
 
+        if (str_contains($gameStartDate, "\0")) {
+            return 'invalid';
+        }
+
         $date = \DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', $gameStartDate, $timezone);
 
         if ($date === false) {
@@ -53,10 +57,6 @@ class GameService
         $now = new \DateTimeImmutable('now', $timezone);
 
         if ($date <= $now) {
-            return 'invalid';
-        }
-
-        if (str_contains($gameStartDate, "\0")) {
             return 'invalid';
         }
 
