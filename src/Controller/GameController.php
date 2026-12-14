@@ -14,7 +14,7 @@ class GameController
             $formats = $tagRepository->findByCategory('Format');
             $difficulties = $tagRepository->findByCategory('Difficulté');
             require dirname(__DIR__, 2) . '/template/template_create_game.php';
-        } catch (\Exception $exception) {
+        } catch (\Throwable $exception) {
             error_log($exception->getMessage());
             header('Location: index.php?page=home');
             exit;

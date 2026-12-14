@@ -15,7 +15,7 @@ class RegistrationController
         try {
             $service = new RegistrationService();
             $status = $service->register($_POST);
-        } catch (\Exception $exception) {
+        } catch (\Throwable $exception) {
             error_log($exception->getMessage());
             $status = 'error';
         }

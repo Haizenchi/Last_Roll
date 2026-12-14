@@ -25,7 +25,7 @@ class LoginController
         try {
             $service = new LoginService();
             $status = $service->authenticate($_POST);
-        } catch (\Exception $exception) {
+        } catch (\Throwable $exception) {
             error_log($exception->getMessage());
             $status = 'error';
         }

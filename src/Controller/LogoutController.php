@@ -51,7 +51,7 @@ class LogoutController
             // Définit le statut de réussite en l'absence d'exception.
             $status = 'success';
 
-        } catch (\Exception $exception) {
+        } catch (\Throwable $exception) {
 
             // Enregistre le message de l'exception dans le journal PHP.
             error_log($exception->getMessage());
