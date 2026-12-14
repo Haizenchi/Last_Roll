@@ -67,6 +67,18 @@
             Proposez votre prochaine aventure à la communauté Last Roll.
         </p>
 
+        <?php
+        $status = $_GET['status'] ?? '';
+
+        if ($status === 'success') {
+            echo '<p role="status">Partie créée avec succès.</p>';
+        } elseif ($status === 'invalid') {
+            echo '<p role="status">Les informations du formulaire sont invalides.</p>';
+        } elseif ($status === 'error') {
+            echo '<p role="status">Une erreur est survenue lors de la création de la partie.</p>';
+        }
+        ?>
+
         <p class="required_notice">Tous les champs sont obligatoires.</p>
 
         <form action="index.php?page=store-game" method="post">

@@ -28,9 +28,16 @@ class GameController
             exit;
         }
 
-        $service = new GameService();
-        $status = $service->store($_POST, $_SESSION['id_user']);
         
-        echo $status;
+        try {
+            $service = new GameService();
+            $status = $service->store($_POST, $_SESSION['id_user']);
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            $status = 'error';
+        }
+
+        header('Location: index.php?page=create-game&status=' . $status);
+        exit;
     }
 }

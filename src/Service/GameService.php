@@ -4,6 +4,8 @@ namespace App\Service;
 
 use App\Repository\TagRepository;
 use Lemmon\Validator\Validator;
+use App\Entity\Game;
+use App\Repository\GameRepository;
 
 
 class GameService
@@ -175,6 +177,22 @@ class GameService
             return 'invalid';
         }
 
-        return 'validated';
+        $game = new Game();
+
+        $game->setGameName($gameName);
+        $game->setGameStartDate($date->format('Y-m-d H:i:s'));
+        $game->setGameDescription($gameDescription);
+        $game->setMaxPlayer($maxPlayer);
+        $game->setDiscordLink($discordLink);
+        $game->setPlatformLink($platformLink);
+        $game->setGameMasterId($gameMasterId);
+
+        $tagIds = [$universeTag, $formatTag, $difficultyTag];
+
+        $repository = new GameRepository();
+
+        $repository->createWithTags($game, $tagIds);
+
+        return 'success';
     }
 }
