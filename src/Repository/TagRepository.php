@@ -21,4 +21,14 @@ class TagRepository
 
         return $request->fetchAll(\PDO::FETCH_ASSOC);
     }
+
+    public function existsByIdAndCategory(int $id_tag, string $tag_category): bool
+    {
+        $sql = 'SELECT id_tag FROM `tag` WHERE id_tag = :id_tag AND tag_category = :tag_category';
+        $request = $this->connect->prepare($sql);
+        $request->bindValue(':id_tag', $id_tag);
+        $request->bindValue(':tag_category', $tag_category);
+        $request->execute();
+        return $request->fetch(\PDO::FETCH_ASSOC) !== false;
+    }
 }
