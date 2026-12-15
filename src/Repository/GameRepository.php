@@ -73,4 +73,35 @@ class GameRepository
             throw $exception;
         }
     }
+
+    public function findAll(): array
+    {
+        $sql = 'SELECT game.id_game, game_name, game_start_date, game_description, max_player, id_game_master, user.nickname, tag.tag_name, tag.tag_category FROM `game` INNER JOIN `user` ON user.id_user = game.id_game_master INNER JOIN game_tag ON game.id_game = game_tag.id_game INNER JOIN tag ON game_tag.id_tag = tag.id_tag ORDER BY game_start_date ASC';
+        $request = $this->connect->prepare($sql);
+        $request->execute();
+
+        $rows = $request->fetchAll(\PDO::FETCH_ASSOC);
+
+        $games = [];
+
+        foreach ($rows as $row) {
+            $gameId = $row['id_game'];
+            if (!isset($games[$gameId])) {
+                $games[$gameId] = [
+                    'id_game' => $row['id_game'],
+                    'game_name' => $row['game_name'],
+                    'game_start_date' => $row['game_start_date'],
+                    'game_description' => $row['game_description'],
+                    'max_player' => $row['max_player'],
+                    'id_game_master' => $row['id_game_master'],
+                    'nickname' => $row['nickname'],
+                    'tags' => [],
+                ];
+            }
+
+            $games[$gameId]['tags'][$row['tag_category']] = $row['tag_name'];
+        }
+
+        return $games;
+    }
 }

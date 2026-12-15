@@ -40,6 +40,11 @@ switch ($page) {
     case 'legal':
         require dirname(__DIR__) . '/template/template_legal.php';
         break;
+    
+    case 'games':
+        $controller = new GameController();
+        $controller->showGames();
+        break;
 
     case 'create-game':
         if (!isset($_SESSION['id_user'])) 

@@ -3,6 +3,7 @@ namespace App\Controller;
 
 use App\Repository\TagRepository;
 use App\Service\GameService;
+use App\Repository\GameRepository;
 
 class GameController
 {
@@ -39,5 +40,18 @@ class GameController
 
         header('Location: index.php?page=create-game&status=' . $status);
         exit;
+    }
+
+    public function showGames(): void
+    {
+        try {
+            $gameRepository = new GameRepository();
+            $games = $gameRepository->findAll();
+            require dirname(__DIR__, 2) . '/template/template_games.php';
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            header('Location: index.php?page=home');
+            exit;
+        }
     }
 }

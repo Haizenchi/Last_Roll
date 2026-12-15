@@ -1,0 +1,292 @@
+.games {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 2rem 1.5rem 3rem;
+    color: var(--secondary_color);
+}
+
+.games_intro {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.games_intro h1 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    margin-bottom: 0.5rem;
+}
+
+.games_intro p {
+    line-height: 1.5;
+}
+
+/* Filtres de recherche */
+
+.games_filters {
+    background-color: var(--secondary_color);
+    color: var(--background_color);
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.games_filters h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.filters_fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border: none;
+    min-width: 0;
+}
+
+.filter_field {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 9rem;
+    min-width: 0;
+    gap: 0.35rem;
+}
+
+.filter_field label {
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+.filter_field select,
+.filter_field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #767676;
+    border-radius: 1.5rem;
+    background-color: white;
+    color: var(--background_color);
+    font: inherit;
+    font-size: 0.875rem;
+}
+
+.filters_actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.filters_reset {
+    background: none;
+    border: none;
+    color: var(--accent_color);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.filters_submit {
+    background-color: var(--accent_color);
+    color: white;
+    border: none;
+    border-radius: 0.3rem;
+    padding: 0.65rem 1.5rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.games_filters :disabled {
+    cursor: not-allowed;
+}
+
+.filters_notice {
+    font-size: 0.875rem;
+    margin-top: 0.75rem;
+}
+
+/* Liste des annonces */
+
+.games_count {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.games_list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.games_empty {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--secondary_color);
+    color: var(--background_color);
+    border-radius: 0.5rem;
+}
+
+/* Cartes */
+
+.game_card {
+    display: flex;
+    background-color: var(--secondary_color);
+    color: var(--background_color);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.game_image {
+    display: block;
+    width: 30%;
+    flex-shrink: 0;
+    min-height: 15rem;
+    object-fit: cover;
+}
+
+.game_content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    overflow-wrap: anywhere;
+}
+
+.game_content h2 {
+    color: var(--accent_color);
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.game_master {
+    font-size: 0.95rem;
+}
+
+/* Tags */
+
+.game_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.game_tag {
+    display: inline-block;
+    background-color: var(--background_color);
+    color: var(--secondary_color);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+/* Informations de la partie */
+
+.game_description {
+    border-top: 1px solid #B8B3AA;
+    padding-top: 0.75rem;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.game_information {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* Bouton de consultation */
+
+.game_actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+.game_details {
+    display: inline-block;
+    background-color: var(--accent_color);
+    color: white;
+    border: none;
+    border-radius: 0.3rem;
+    padding: 0.65rem 1.25rem;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.game_details:hover:not(:disabled) {
+    background-color: #8C2130;
+}
+
+.game_details:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+/* Accessibilité */
+
+.games button:focus-visible,
+.games a:focus-visible,
+.games select:focus-visible,
+.games input:focus-visible {
+    outline: 3px solid var(--background_color);
+    outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+
+    .games {
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    .games_filters {
+        padding: 1rem;
+    }
+
+    .filter_field {
+        flex-basis: 100%;
+    }
+
+    .filters_actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .game_card {
+        flex-direction: column;
+    }
+
+    .game_image {
+        width: 100%;
+        height: 12rem;
+        min-height: 0;
+    }
+
+    .game_content {
+        padding: 1rem;
+    }
+
+    .game_content h2 {
+        font-size: 1.3rem;
+    }
+
+    .game_information {
+        flex-direction: column;
+    }
+
+    .game_details {
+        width: 100%;
+    }
+
+}
