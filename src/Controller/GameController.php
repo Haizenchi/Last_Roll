@@ -4,6 +4,7 @@ namespace App\Controller;
 use App\Repository\TagRepository;
 use App\Service\GameService;
 use App\Repository\GameRepository;
+use Lemmon\Validator\Validator;
 
 class GameController
 {
@@ -54,4 +55,45 @@ class GameController
             exit;
         }
     }
+
+    public function showGame(): void
+    {
+        $id = $_GET['id'] ?? null;
+
+        $schema = Validator::isAssociative([
+
+            'id' => Validator::isInt()
+                ->coerce()
+                ->between(1, 2147483647)
+                ->required(),
+        ]);
+
+        [$valid, $validatedData] = $schema->tryValidate(['id' => $id]);
+
+        if (!$valid) {
+            http_response_code(400);
+            echo 'Identifiant de partie invalide';
+            exit;
+        }
+
+        $id = $validatedData['id'];
+
+        try {
+            $gameRepository = new GameRepository();
+            $game = $gameRepository->findById($id);
+            if ($game === false) {
+                http_response_code(404);
+                echo 'Partie introuvable';
+                exit;
+            }
+            require dirname(__DIR__, 2) . '/template/template_game.php';
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            http_response_code(500);
+            echo 'Une erreur interne est survenue.';
+            exit;
+        }
+
+    }
+    
 }

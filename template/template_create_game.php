@@ -32,7 +32,7 @@
         <nav id="mainNav" aria-label="Principale">
 
             <a href="index.php?page=home">Accueil</a>
-            <a href="#">Trouver une Table</a>
+            <a href="index.php?page=games">Trouver une Table</a>
 
             <?php if (isset($_SESSION['id_user'])): ?>
 
@@ -209,7 +209,7 @@
     <footer>
 
         <nav aria-label="Pied de page">
-            <a href="#">Trouver une Table</a>
+            <a href="index.php?page=games">Trouver une Table</a>
 
             <?php if (isset($_SESSION['id_user'])): ?>
                 <a href="index.php?page=create-game">Créer une table</a>

@@ -46,6 +46,11 @@ switch ($page) {
         $controller->showGames();
         break;
 
+    case 'game':
+        $controller = new GameController();
+        $controller->showGame();
+        break;
+
     case 'create-game':
         if (!isset($_SESSION['id_user'])) 
         {

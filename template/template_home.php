@@ -32,7 +32,7 @@
         <nav id="mainNav" aria-label="Principale">
 
             <a href="index.php?page=home">Accueil</a>
-            <a href="#">Trouver une Table</a>
+            <a href="index.php?page=games">Trouver une Table</a>
 
             <?php if (isset($_SESSION['id_user'])): ?>
                 
@@ -171,10 +171,10 @@
 
         <div class="home_actions">
 
-            <button class="home_button home_button_primary"
-                    type="button" disabled>
+            <a class="home_button home_button_primary"
+                href="index.php?page=games">
                 Trouver une table
-            </button>
+            </a>
 
             <button class="home_button home_button_secondary"
                     type="button" disabled>
@@ -184,7 +184,7 @@
         </div>
 
         <p class="home_availability">
-            Fonctionnalités prochainement disponibles.
+            Les inscriptions aux parties seront prochainement disponibles.
         </p>
 
 
@@ -309,7 +309,7 @@
     <footer>
 
         <nav aria-label="Pied de page">
-            <a href="#">Trouver une Table</a>
+            <a href="index.php?page=games">Trouver une Table</a>
 
             <?php if (isset($_SESSION['id_user'])): ?>
                 <a href="index.php?page=create-game">Créer une table</a>

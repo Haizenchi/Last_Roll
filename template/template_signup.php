@@ -25,7 +25,7 @@
 
         <nav id="mainNav" aria-label="Principale">
             <a href="index.php?page=home">Accueil</a>
-            <a href="#">Trouver une Table</a>
+            <a href="index.php?page=games">Trouver une Table</a>
             <a href="index.php?page=signup">Créer un Compte</a>
             <a href="index.php?page=login">Se Connecter</a>
         </nav>
@@ -75,7 +75,7 @@
     <footer>
 
         <nav aria-label="Pied de page">
-            <a href="#">Trouver une Table</a>
+            <a href="index.php?page=games">Trouver une Table</a>
             <a href="#">À Propos</a>
             <a href="index.php?page=faq">FAQ</a>
             <a href="index.php?page=legal">Mentions légales</a>

@@ -209,9 +209,9 @@
 
                         <div class="game_actions">
 
-                            <button class="game_details" type="button" disabled>
+                            <a href="index.php?page=game&amp;id=<?= (int) $game['id_game'] ?>" class="game_details">
                                 Consulter la partie
-                            </button>
+                            </a>
 
                         </div>
 
