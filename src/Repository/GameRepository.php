@@ -136,4 +136,39 @@ class GameRepository
 
         return $game;
     }
+
+    public function findByIdForEdit(int $id, int $gameMasterId): array | false
+    {
+        $sql = 'SELECT game.id_game, game_name, game_start_date, game_description, max_player, id_game_master, user.nickname, tag.tag_name, tag.tag_category, game.discord_link, game.platform_link, tag.id_tag FROM `game` INNER JOIN `user` ON user.id_user = game.id_game_master INNER JOIN game_tag ON game.id_game = game_tag.id_game INNER JOIN tag ON game_tag.id_tag = tag.id_tag WHERE game.id_game = :id_game AND game.id_game_master = :id_game_master';
+        $request = $this->connect->prepare($sql);
+        $request->bindValue(':id_game', $id, \PDO::PARAM_INT);
+        $request->bindValue(':id_game_master', $gameMasterId, \PDO::PARAM_INT);
+        $request->execute();
+        $rows = $request->fetchAll(\PDO::FETCH_ASSOC);
+
+        if (empty($rows)) {
+            return false;
+        }
+
+        $row = $rows[0];
+
+        $game = [
+            'id_game' => $row['id_game'],
+            'game_name' => $row['game_name'],
+            'game_start_date' => $row['game_start_date'],
+            'game_description' => $row['game_description'],
+            'max_player' => $row['max_player'],
+            'id_game_master' => $row['id_game_master'],
+            'nickname' => $row['nickname'],
+            'discord_link' => $row['discord_link'],
+            'platform_link' => $row['platform_link'],
+            'tags' => [],
+        ];
+
+        foreach ($rows as $row) {
+            $game['tags'][$row['tag_category']] = $row['id_tag'];
+        }
+
+        return $game;
+    }
 }

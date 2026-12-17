@@ -95,5 +95,50 @@ class GameController
         }
 
     }
+
+    public function showEditForm(): void
+    {
+        $id = $_GET['id'] ?? null;
+
+        $schema = Validator::isAssociative([
+
+            'id' => Validator::isInt()
+                ->coerce()
+                ->between(1, 2147483647)
+                ->required(),
+        ]);
+
+        [$valid, $validatedData] = $schema->tryValidate(['id' => $id]);
+
+        if (!$valid) {
+            http_response_code(400);
+            echo 'Identifiant de partie invalide';
+            exit;
+        }
+
+        $id = $validatedData['id'];
+
+        try {
+            $gameRepository = new GameRepository();
+            $game = $gameRepository->findByIdForEdit($id, $_SESSION['id_user']);
+
+            if ($game === false) {
+                http_response_code(404);
+                echo 'Partie introuvable';
+                exit;
+            }
+
+            $tagRepository = new TagRepository();
+            $universes = $tagRepository->findByCategory('Univers');
+            $formats = $tagRepository->findByCategory('Format');
+            $difficulties = $tagRepository->findByCategory('Difficulté');
+            require dirname(__DIR__, 2) . '/template/template_edit_game.php';
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            http_response_code(500);
+            echo 'Une erreur interne est survenue.';
+            exit;
+        }
+    }
     
 }

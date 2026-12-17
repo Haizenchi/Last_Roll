@@ -61,6 +61,16 @@ switch ($page) {
         $controller->showCreateForm();
         break;
 
+    case 'edit-game':
+        if (!isset($_SESSION['id_user'])) 
+        {
+            header('Location: index.php?page=login');
+            exit;
+        }
+        $controller = new GameController();
+        $controller->showEditForm();
+        break;
+
     case 'register':
         if (isset($_SESSION['id_user'])) 
         {
