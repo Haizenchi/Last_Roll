@@ -124,6 +124,12 @@ $date = new \DateTime($game['game_start_date']);
 
                 </section>
 
+                <?php if (isset($_SESSION['id_user']) && (int) $_SESSION['id_user'] === (int) $game['id_game_master']):?>
+                        <a href="index.php?page=edit-game&amp;id=<?= (int) $game['id_game'] ?>" class="game_details">
+                            Modifier la partie
+                        </a>
+                <?php endif; ?>
+
                 <div class="game_participation">
 
                     <button type="button" disabled>

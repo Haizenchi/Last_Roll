@@ -171,4 +171,55 @@ class GameRepository
 
         return $game;
     }
+
+    public function updateWithTags(int $id, Game $game, array $tagIds): bool
+    {
+        $this->connect->beginTransaction();
+
+        try {
+            $sql = 'SELECT id_game FROM `game` WHERE game.id_game = :id_game AND game.id_game_master = :id_game_master FOR UPDATE';
+            $request = $this->connect->prepare($sql);
+            $request->bindValue(':id_game', $id, \PDO::PARAM_INT);
+            $request->bindValue(':id_game_master', $game->getGameMasterId(), \PDO::PARAM_INT);
+            $request->execute();
+            $row = $request->fetch(\PDO::FETCH_ASSOC);
+
+            if ($row === false) {
+                $this->connect->rollBack();
+                return false;
+            }
+
+            $sql = 'UPDATE `game` SET game_name = :game_name, game_start_date = :game_start_date, game_description = :game_description, max_player = :max_player, discord_link = :discord_link, platform_link = :platform_link WHERE game.id_game = :id_game AND game.id_game_master = :id_game_master';
+            $request = $this->connect->prepare($sql);
+            $request->bindValue(':game_name', $game->getGameName());
+            $request->bindValue(':game_start_date', $game->getGameStartDate());
+            $request->bindValue(':game_description', $game->getGameDescription());
+            $request->bindValue(':max_player', $game->getMaxPlayer(), \PDO::PARAM_INT);
+            $request->bindValue(':discord_link', $game->getDiscordLink());
+            $request->bindValue(':platform_link', $game->getPlatformLink());
+            $request->bindValue(':id_game_master', $game->getGameMasterId(), \PDO::PARAM_INT);
+            $request->bindValue(':id_game', $id, \PDO::PARAM_INT);
+            $request->execute();
+
+            $sql = 'DELETE FROM `game_tag` WHERE id_game = :id_game';
+            $request = $this->connect->prepare($sql);
+            $request->bindValue(':id_game', $id, \PDO::PARAM_INT);
+            $request->execute();
+
+            foreach ($tagIds as $tagId) {
+                $this->addTag($id, $tagId);
+            }
+
+            $this->connect->commit();
+
+            return true;
+
+        } catch (\Throwable $exception) {
+            if ($this->connect->inTransaction()) {
+                $this->connect->rollBack();
+            }
+
+            throw $exception;
+        }
+    }
 }

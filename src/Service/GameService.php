@@ -9,12 +9,11 @@ use Lemmon\Validator\Validator;
 
 class GameService
 {
-    public function store(array $data, int $gameMasterId): string
+    private function validateGameData(array $data): array
     {
         $tagRepository = new TagRepository();
 
         $schema = Validator::isAssociative([
-
             'game_name' => Validator::isString()
                 ->pipe('trim')
                 ->between(1, 50)
@@ -67,7 +66,12 @@ class GameService
                 ->required(),
         ]);
 
-        [$valid, $validatedData] = $schema->tryValidate($data);
+        return $schema->tryValidate($data);
+    }
+
+    public function store(array $data, int $gameMasterId): string
+    {
+        [$valid, $validatedData] = $this->validateGameData($data);
 
         if (!$valid) {
             return 'invalid';
@@ -102,6 +106,51 @@ class GameService
 
         $repository = new GameRepository();
         $repository->createWithTags($game, $tagIds);
+
+        return 'success';
+    }
+
+    public function update(array $data, int $id, int $gameMasterId): string
+    {
+        unset($data['id_game']);
+
+        [$valid, $validatedData] = $this->validateGameData($data);
+
+        if (!$valid) {
+            return 'invalid';
+        }
+
+        $gameName = $validatedData['game_name'];
+        $gameStartDate = $validatedData['game_start_date'];
+        $maxPlayer = $validatedData['max_player'];
+        $gameDescription = $validatedData['game_description'];
+        $universeTag = $validatedData['univers_tag'];
+        $formatTag = $validatedData['format_tag'];
+        $difficultyTag = $validatedData['difficulty_tag'];
+        $discordLink = $validatedData['discord_link'];
+        $platformLink = $validatedData['platform_link'];
+
+        $gameStartDate = str_replace('T', ' ', $gameStartDate) . ':00';
+
+        $game = new Game();
+
+        $game->setGameName($gameName);
+        $game->setGameStartDate($gameStartDate);
+        $game->setGameDescription($gameDescription);
+        $game->setMaxPlayer($maxPlayer);
+        $game->setDiscordLink($discordLink);
+        $game->setPlatformLink($platformLink);
+        $game->setGameMasterId($gameMasterId);
+
+        $tagIds = [$universeTag, $formatTag, $difficultyTag];
+
+        $repository = new GameRepository();
+
+        $update = $repository->updateWithTags($id, $game, $tagIds);
+
+        if (!$update) {
+            return 'not_found';
+        }
 
         return 'success';
     }

@@ -140,5 +140,51 @@ class GameController
             exit;
         }
     }
-    
+
+    public function update(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            header('Allow: POST');
+            echo 'Méthode HTTP non autorisée';
+            exit;
+        }
+
+        $id = $_POST['id_game'] ?? null;
+
+        $schema = Validator::isAssociative([
+
+            'id' => Validator::isInt()
+                ->coerce()
+                ->between(1, 2147483647)
+                ->required(),
+        ]);
+
+        [$valid, $validatedData] = $schema->tryValidate(['id' => $id]);
+
+        if (!$valid) {
+            http_response_code(400);
+            echo 'Identifiant de partie invalide';
+            exit;
+        }
+
+        $id = $validatedData['id'];
+
+        try {
+            $service = new GameService();
+            $status = $service->update($_POST, $id, $_SESSION['id_user']);
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            $status = 'error';
+        }
+
+        if ($status === 'not_found') {
+            http_response_code(404);
+            echo 'Partie introuvable';
+            exit;
+        }
+
+        header('Location: index.php?page=edit-game&id=' . $id . '&status=' . $status);
+        exit;
+    }
 }

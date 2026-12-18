@@ -101,6 +101,16 @@ switch ($page) {
         $controller->store();
         break;
 
+    case 'update-game':
+        if (!isset($_SESSION['id_user']))
+        {
+            header('Location: index.php?page=login');
+            exit;
+        }
+        $controller = new GameController();
+        $controller->update();
+        break;
+
     case 'logout':
         $controller = new LogoutController();
         $controller->logout();

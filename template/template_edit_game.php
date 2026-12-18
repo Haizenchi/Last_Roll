@@ -75,11 +75,11 @@ $date = new \DateTime($game['game_start_date']);
         $status = $_GET['status'] ?? '';
 
         if ($status === 'success') {
-            echo '<p role="status">Partie créée avec succès.</p>';
+            echo '<p role="status">Partie modifiée avec succès.</p>';
         } elseif ($status === 'invalid') {
             echo '<p role="status">Les informations du formulaire sont invalides.</p>';
         } elseif ($status === 'error') {
-            echo '<p role="status">Une erreur est survenue lors de la création de la partie.</p>';
+            echo '<p role="status">Une erreur est survenue lors de la modification de la partie.</p>';
         }
         ?>
 
@@ -205,7 +205,7 @@ $date = new \DateTime($game['game_start_date']);
 
             <div class="form_actions">
 
-                <button type="submit" disabled>Enregistrer les modifications</button>
+                <button type="submit">Enregistrer les modifications</button>
 
                 <a href="index.php?page=game&amp;id=<?= (int) $game['id_game'] ?>">Annuler</a>
 
